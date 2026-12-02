@@ -4,6 +4,7 @@ OC.L10N.register(
     "Connected accounts" : "Verbonden accounts",
     "Edit" : "Bewerken",
     "Delete" : "Verwijder",
+    "Email domain" : "E-maildomein",
     "Cancel" : "Annuleer",
     "Save" : "Opslaan",
     "Connection" : "Verbinding",
