@@ -4,6 +4,7 @@ OC.L10N.register(
     "Connected accounts" : "Konektatutako kontuak",
     "Edit" : "Editatu",
     "Delete" : "Ezabatu",
+    "Email domain" : "Posta-domeinua",
     "Cancel" : "Cancel",
     "Save" : "Gorde",
     "Contacts" : "Kontaktuak",
