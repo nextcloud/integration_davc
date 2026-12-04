@@ -38,7 +38,7 @@ OC.L10N.register(
     "No contacts collections were found in the connected account" : "In dem verbundenen Konto wurden keine Kontaktesammlungen gefunden",
     "Loading contacts collections from the connected account" : "Lade Kontaktesammlungen aus dem verbundenen Konto",
     "Calendars" : "Kalender",
-    "Select the events collection(s) you wish to synchronize by using the toggle" : "Wähle die Ereignissammlung(en) aus, die Sie durch die Verwendung des Schalters synchronisieren möchten.",
+    "Select the events collection(s) you wish to synchronize by using the toggle" : "Wähle die Ereignissammlung(en) aus, die du durch die Verwendung des Schalters synchronisieren möchtest.",
     "The calendar app is either disabled or not installed. Please contact your administrator to install or enable the app" : "Die Kalender-App ist entweder deaktiviert oder nicht installiert. Bitte an die Administration wenden, um die App zu installieren oder zu aktivieren.",
     "The connected service does not support events" : "Der verbundene Dienst unterstützt keine Ereignisse",
     "Events" : "Ereignisse",
