@@ -17,7 +17,7 @@ OC.L10N.register(
     "Delete" : "Löschen",
     "No service templates defined" : "Keine Dienst-Vorlagen definiert.",
     "Email domain" : "E-Mail-Domain",
-    "example.com" : "beispiel.de",
+    "example.com" : "example.org",
     "Service address" : "Dienstadresse",
     "Domain or IP address" : "Domain oder IP-Adresse",
     "Service protocol" : "Dienstprotokoll",
