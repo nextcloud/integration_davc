@@ -45,7 +45,7 @@ jobs:
     # Only the service of the selected server is started, an empty image skips a service
     services:
       stalwart-service:
-        image: ${{ inputs.dav-server == 'stalwart' && 'stalwartlabs/stalwart:v1.2.3' || '' }}
+        image: ${{ inputs.dav-server == 'stalwart' && 'stalwartlabs/stalwart:v1.2.4' || '' }}
         env:
           STALWART_RECOVERY_ADMIN: admin:${{ env.STALWART_ADMIN_PWD }}
           # Base URL of the advertised discovery URLs, otherwise https://<defaultHostname> on port 443
