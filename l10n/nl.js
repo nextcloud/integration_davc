@@ -2,6 +2,8 @@ OC.L10N.register(
     "integration_davc",
     {
     "Connected accounts" : "Verbonden accounts",
+    "Edit template" : "Sjabloon bewerken",
+    "Add template" : "Sjabloon toevoegen",
     "Edit" : "Bewerken",
     "Delete" : "Verwijder",
     "Email domain" : "E-maildomein",
@@ -12,6 +14,7 @@ OC.L10N.register(
     "Calendars" : "Agenda's",
     "Events" : "Evenementen",
     "Disconnect" : "Verbinding verbreken",
+    "Account ID" : "Account-ID",
     "Basic" : "Basis",
     "Connect" : "Verbinden",
     "Calendar" : "Agenda",
