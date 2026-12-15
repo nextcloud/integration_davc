@@ -19,6 +19,7 @@ OC.L10N.register(
     "Refresh" : "Freskatu",
     "Dismiss" : "Ezikusi",
     "Close" : "Itxi",
+    "Every hour" : "Orduro",
     "never" : "inoiz ez",
     "Synchronized" : "Sinkronizatuta",
     "Synchronization failed" : "Sinkronizazioak huts egin du"
