@@ -56,7 +56,7 @@ jobs:
           - 10143:143
           - 10993:993
       radicale-service:
-        image: ${{ inputs.dav-server == 'radicale' && 'ghcr.io/kozea/radicale:3.9.2' || '' }}
+        image: ${{ inputs.dav-server == 'radicale' && 'ghcr.io/kozea/radicale:3.9.3' || '' }}
         ports:
           - 5232:5232
         options: >-
