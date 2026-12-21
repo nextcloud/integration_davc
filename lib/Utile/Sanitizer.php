@@ -60,4 +60,23 @@ class Sanitizer {
 		return $name;
 	}
 
+	/**
+	 * derive a DAV object name from an iCalendar or vCard UID
+	 *
+	 * The UID is used as is unless it contains a slash, which cannot be part of a path segment,
+	 * in which case a stable hash of it is used.
+	 *
+	 * @param string $uid - UID of the object
+	 *
+	 * @return string object name
+	 */
+	public static function objectName(string $uid): string {
+
+		if (str_contains($uid, '/')) {
+			return hash('sha256', $uid);
+		}
+
+		return $uid;
+	}
+
 }
