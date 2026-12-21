@@ -12,6 +12,8 @@ import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcPasswordField from '@nextcloud/vue/components/NcPasswordField'
+import NcRadioGroup from '@nextcloud/vue/components/NcRadioGroup'
+import NcRadioGroupButton from '@nextcloud/vue/components/NcRadioGroupButton'
 import NcTextField from '@nextcloud/vue/components/NcTextField'
 import CheckIcon from 'vue-material-design-icons/Check.vue'
 
@@ -129,26 +131,13 @@ function prepareService(service: Service): Service {
 			<label for="davc-service-authentication">
 				{{ t('integration_davc', 'Authentication type') }}
 			</label>
-			<div class="radio-group">
-				<NcCheckboxRadioSwitch
-					v-model="editableService.auth"
-					name="service_auth"
-					type="radio"
-					value="BA"
-					buttonVariantGrouped="horizontal"
-					:buttonVariant="true">
-					{{ t('integration_davc', 'Basic') }}
-				</NcCheckboxRadioSwitch>
-				<NcCheckboxRadioSwitch
-					v-model="editableService.auth"
-					name="service_auth"
-					type="radio"
-					value="OA"
-					buttonVariantGrouped="horizontal"
-					:buttonVariant="true">
-					{{ t('integration_davc', 'OAuth') }}
-				</NcCheckboxRadioSwitch>
-			</div>
+			<NcRadioGroup
+				v-model="editableService.auth"
+				:label="t('integration_davc', 'Authentication type')"
+				hideLabel>
+				<NcRadioGroupButton value="BA" :label="t('integration_davc', 'Basic')" />
+				<NcRadioGroupButton value="OA" :label="t('integration_davc', 'OAuth')" />
+			</NcRadioGroup>
 		</div>
 		<div v-if="configureManually" class="parameter">
 			<label for="davc-service-address">
@@ -168,27 +157,16 @@ function prepareService(service: Service): Service {
 			<label for="davc-service-protocol">
 				{{ t('integration_davc', 'Service protocol') }}
 			</label>
-			<div class="radio-group">
-				<NcCheckboxRadioSwitch
+			<NcRadioGroup
+				v-model="editableService.location_protocol"
+				:label="t('integration_davc', 'Service protocol')"
+				hideLabel>
+				<NcRadioGroupButton
 					v-if="!forbidInsecureHttp"
-					v-model="editableService.location_protocol"
-					name="service_protocol"
-					type="radio"
 					value="http"
-					buttonVariantGrouped="horizontal"
-					:buttonVariant="true">
-					{{ t('integration_davc', 'http') }}
-				</NcCheckboxRadioSwitch>
-				<NcCheckboxRadioSwitch
-					v-model="editableService.location_protocol"
-					name="service_protocol"
-					type="radio"
-					value="https"
-					buttonVariantGrouped="horizontal"
-					:buttonVariant="true">
-					{{ t('integration_davc', 'https') }}
-				</NcCheckboxRadioSwitch>
-			</div>
+					:label="t('integration_davc', 'http')" />
+				<NcRadioGroupButton value="https" :label="t('integration_davc', 'https')" />
+			</NcRadioGroup>
 		</div>
 		<div v-if="configureManually" class="parameter">
 			<NcCheckboxRadioSwitch
@@ -265,10 +243,6 @@ function prepareService(service: Service): Service {
 		label {
 			min-width: 200px;
 			font-weight: 500;
-		}
-
-		.radio-group {
-			display: flex;
 		}
 
 		.policy-hint {
