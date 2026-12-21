@@ -293,7 +293,7 @@ class CoreService {
 		// create remote store client
 		$remoteStore = $this->remoteFactory->freshClient($service);
 		// retrieve collections for contacts module
-		if ($this->ConfigurationService->isContactsAppAvailable() && $remoteStore->getAddressbookHome() !== null) {
+		if ($this->ConfigurationService->isContactsAppAvailable($uid) && $remoteStore->getAddressbookHome() !== null) {
 			$remoteContactsService = null;
 			try {
 				$remoteContactsService = $this->remoteFactory->contactsService($remoteStore);
@@ -318,7 +318,7 @@ class CoreService {
 			}
 		}
 		// retrieve collections for events module
-		if ($this->ConfigurationService->isCalendarAppAvailable() && $remoteStore->getCalendarHome() !== null) {
+		if ($this->ConfigurationService->isCalendarAppAvailable($uid) && $remoteStore->getCalendarHome() !== null) {
 			$data['EventsSupported'] = true;
 			$data['EventsCollections'] = [];
 
@@ -352,11 +352,11 @@ class CoreService {
 		$data = ['ContactCollections' => [], 'EventCollections' => []];
 		$this->fetchService($uid, $sid);
 		// retrieve local collections
-		if ($this->ConfigurationService->isContactsAppAvailable()) {
+		if ($this->ConfigurationService->isContactsAppAvailable($uid)) {
 			$localStore = $this->localFactory->contactsStore();
 			$data['ContactCollections'] = $localStore->collectionListByService($sid);
 		}
-		if ($this->ConfigurationService->isCalendarAppAvailable()) {
+		if ($this->ConfigurationService->isCalendarAppAvailable($uid)) {
 			$localStore = $this->localFactory->eventsStore();
 			$data['EventCollections'] = $localStore->collectionListByService($sid);
 		}
@@ -379,7 +379,7 @@ class CoreService {
 		$service = $this->fetchService($uid, $sid);
 		$remoteStore = $this->remoteFactory->freshClient($service);
 		// deposit contacts correlations
-		if ($this->ConfigurationService->isContactsAppAvailable()) {
+		if ($this->ConfigurationService->isContactsAppAvailable($uid)) {
 			// initialize data store
 			$localStore = $this->localFactory->contactsStore();
 			$remoteContactsService = null;
@@ -431,7 +431,7 @@ class CoreService {
 			}
 		}
 		// deposit events correlations
-		if ($this->ConfigurationService->isCalendarAppAvailable()) {
+		if ($this->ConfigurationService->isCalendarAppAvailable($uid)) {
 			// initialize data store
 			$localStore = $this->localFactory->eventsStore();
 			$remoteEventsService = null;

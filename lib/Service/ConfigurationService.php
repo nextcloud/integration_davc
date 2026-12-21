@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace OCA\DAVC\Service;
 
 use OCA\DAVC\AppInfo\Application;
+use OCP\App\IAppManager;
 use OCP\IConfig;
+use OCP\IUserManager;
 use OCP\Security\ICrypto;
 
 class ConfigurationService {
@@ -55,6 +57,8 @@ class ConfigurationService {
 	public function __construct(
 		private IConfig $_ds,
 		private ICrypto $_cs,
+		private IAppManager $appManager,
+		private IUserManager $userManager,
 	) {
 	}
 
@@ -81,8 +85,8 @@ class ConfigurationService {
 			}
 			// retrieve system parameters
 			$parameters['system_timezone'] = date_default_timezone_get();
-			$parameters['system_contacts'] = $this->isContactsAppAvailable();
-			$parameters['system_events'] = $this->isCalendarAppAvailable();
+			$parameters['system_contacts'] = $this->isContactsAppAvailable($uid);
+			$parameters['system_events'] = $this->isCalendarAppAvailable($uid);
 			$parameters['user_id'] = $uid;
 			// user default time zone
 			$v = $this->_ds->getUserValue($uid, 'core', 'timezone');
@@ -423,39 +427,25 @@ class ConfigurationService {
 	}
 
 	/**
-	 * retrieve contacts app status
-	 *
-	 * @return bool
+	 * retrieve contacts app status for a user
 	 */
-	public function isContactsAppAvailable(): bool {
-
-		// retrieve contacts app status
-		$status = $this->_ds->getAppValue('contacts', 'enabled');
-		// evaluate status
-		if ($status == 'yes') {
-			return true;
-		} else {
-			return false;
-		}
-
+	public function isContactsAppAvailable(string $uid): bool {
+		return $this->isAppEnabledForUser('contacts', $uid);
 	}
 
 	/**
-	 * retrieve calendar app status
-	 *
-	 * @return bool
+	 * retrieve calendar app status for a user
 	 */
-	public function isCalendarAppAvailable(): bool {
+	public function isCalendarAppAvailable(string $uid): bool {
+		return $this->isAppEnabledForUser('calendar', $uid);
+	}
 
-		// retrieve calendar app status
-		$status = $this->_ds->getAppValue('calendar', 'enabled');
-		// evaluate status
-		if ($status == 'yes') {
-			return true;
-		} else {
+	private function isAppEnabledForUser(string $appId, string $uid): bool {
+		$user = $this->userManager->get($uid);
+		if ($user === null) {
 			return false;
 		}
-
+		return $this->appManager->isEnabledForUser($appId, $user);
 	}
 
 	/**
