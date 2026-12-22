@@ -76,7 +76,7 @@ class HarmonizationService {
 		$remoteStore = $this->remoteFactory->freshClient($service);
 
 		// events
-		if ($this->configurationService->isCalendarAppAvailable()) {
+		if ($this->configurationService->isCalendarAppAvailable($service->getUid())) {
 			$this->logger->info('Started Harmonization of Events for ' . $service->getUid());
 			// assign configuration, data stores and harmonize
 			$this->eventsService->harmonize($service->getUid(), $service, $remoteStore);
@@ -85,7 +85,7 @@ class HarmonizationService {
 		}
 
 		// contacts
-		if ($this->configurationService->isContactsAppAvailable()) {
+		if ($this->configurationService->isContactsAppAvailable($service->getUid())) {
 			$this->logger->info('Started Harmonization of Contacts for ' . $service->getUid());
 			// assign configuration, data stores and harmonize
 			$this->contactsService->harmonize($service->getUid(), $service, $remoteStore);

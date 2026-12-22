@@ -11,7 +11,10 @@ namespace OCA\DAVC\Tests\Unit\Service;
 
 use OCA\DAVC\AppInfo\Application;
 use OCA\DAVC\Service\ConfigurationService;
+use OCP\App\IAppManager;
 use OCP\IConfig;
+use OCP\IUser;
+use OCP\IUserManager;
 use OCP\Security\ICrypto;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -22,6 +25,10 @@ class ConfigurationServiceTest extends TestCase {
 
 	private ICrypto&MockObject $crypto;
 
+	private IAppManager&MockObject $appManager;
+
+	private IUserManager&MockObject $userManager;
+
 	private ConfigurationService $service;
 
 	protected function setUp(): void {
@@ -29,7 +36,14 @@ class ConfigurationServiceTest extends TestCase {
 
 		$this->config = $this->createMock(IConfig::class);
 		$this->crypto = $this->createMock(ICrypto::class);
-		$this->service = new ConfigurationService($this->config, $this->crypto);
+		$this->appManager = $this->createMock(IAppManager::class);
+		$this->userManager = $this->createMock(IUserManager::class);
+		$this->service = new ConfigurationService(
+			$this->config,
+			$this->crypto,
+			$this->appManager,
+			$this->userManager,
+		);
 	}
 
 	public function testGetHarmonizationIntervalReturnsDefaultWhenUnset(): void {
@@ -147,5 +161,64 @@ class ConfigurationServiceTest extends TestCase {
 		$this->assertSame('1800', $stored['harmonization_interval']);
 		$this->assertSame('1', $stored['force_certificate_verification']);
 		$this->assertSame('0', $stored['forbid_insecure_http']);
+	}
+
+	#[DataProvider('appAvailableProvider')]
+	public function testIsCalendarAppAvailable(bool $enabled): void {
+		$user = $this->createMock(IUser::class);
+		$this->userManager->expects($this->once())
+			->method('get')
+			->with('user1')
+			->willReturn($user);
+		$this->appManager->expects($this->once())
+			->method('isEnabledForUser')
+			->with('calendar', $user)
+			->willReturn($enabled);
+
+		$this->assertSame($enabled, $this->service->isCalendarAppAvailable('user1'));
+	}
+
+	#[DataProvider('appAvailableProvider')]
+	public function testIsContactsAppAvailable(bool $enabled): void {
+		$user = $this->createMock(IUser::class);
+		$this->userManager->expects($this->once())
+			->method('get')
+			->with('user1')
+			->willReturn($user);
+		$this->appManager->expects($this->once())
+			->method('isEnabledForUser')
+			->with('contacts', $user)
+			->willReturn($enabled);
+
+		$this->assertSame($enabled, $this->service->isContactsAppAvailable('user1'));
+	}
+
+	public static function appAvailableProvider(): array {
+		return [
+			'enabled for user' => [true],
+			'disabled for user' => [false],
+		];
+	}
+
+	public function testIsCalendarAppAvailableReturnsFalseForUnknownUser(): void {
+		$this->userManager->expects($this->once())
+			->method('get')
+			->with('unknown')
+			->willReturn(null);
+		$this->appManager->expects($this->never())
+			->method('isEnabledForUser');
+
+		$this->assertFalse($this->service->isCalendarAppAvailable('unknown'));
+	}
+
+	public function testIsContactsAppAvailableReturnsFalseForUnknownUser(): void {
+		$this->userManager->expects($this->once())
+			->method('get')
+			->with('unknown')
+			->willReturn(null);
+		$this->appManager->expects($this->never())
+			->method('isEnabledForUser');
+
+		$this->assertFalse($this->service->isContactsAppAvailable('unknown'));
 	}
 }
