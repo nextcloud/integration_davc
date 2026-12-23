@@ -20,6 +20,7 @@ OC.L10N.register(
     "Refresh" : "Actualitza",
     "Dismiss" : "Descarta",
     "Close" : "Tanca",
+    "Every hour" : "Cada hora",
     "never" : "mai",
     "Synchronized" : "Sincronitzat",
     "Synchronization failed" : "S'ha produït un error en la sincronització"

@@ -5,6 +5,7 @@ OC.L10N.register(
     "Delete" : "Padam",
     "Cancel" : "Cancel",
     "Save" : "Simpan",
+    "Contacts" : "Kenalan",
     "Connect" : "Berhubung",
     "Calendar" : "Kalendar",
     "Refresh" : "Refresh",
