@@ -8,6 +8,7 @@ OC.L10N.register(
     "Calendar" : "Kalender",
     "Start" : "Begin",
     "Dismiss" : "Ontslaan",
-    "Close" : "Close"
+    "Close" : "Close",
+    "never" : "nooit"
 },
 "nplurals=2; plural=(n != 1);");

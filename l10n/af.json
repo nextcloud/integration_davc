@@ -6,6 +6,7 @@
     "Calendar" : "Kalender",
     "Start" : "Begin",
     "Dismiss" : "Ontslaan",
-    "Close" : "Close"
+    "Close" : "Close",
+    "never" : "nooit"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
 }

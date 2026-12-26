@@ -9,6 +9,7 @@ OC.L10N.register(
     "Calendar" : "कैलेंडर",
     "Refresh" : "रीफ़्रेश करें",
     "Dismiss" : "Dismiss",
-    "Close" : "Close"
+    "Close" : "Close",
+    "never" : "कभी नहीं"
 },
 "nplurals=2; plural=(n != 1);");
