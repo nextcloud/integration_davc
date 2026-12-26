@@ -187,8 +187,10 @@ class ServicesStore {
 		$cmd = $this->_Store->getQueryBuilder();
 		$cmd->insert($this->_EntityTable);
 		// assign values
+		$types = $entity->getFieldTypes();
 		foreach ($this->fromEntity($entity) as $column => $value) {
-			$cmd->setValue($column, $cmd->createNamedParameter($value));
+			$type = $types[$entity->columnToProperty($column)] ?? null;
+			$cmd->setValue($column, $type !== null ? $cmd->createNamedParameter($value, $type) : $cmd->createNamedParameter($value));
 		}
 		// execute command
 		$cmd->executeStatement();
@@ -219,8 +221,10 @@ class ServicesStore {
 			->andWhere($cmd->expr()->eq('id', $cmd->createNamedParameter($entity->getId())));
 		// assign values
 		if (count($entity->getUpdatedFields())) {
+			$types = $entity->getFieldTypes();
 			foreach ($this->fromEntity($entity) as $column => $value) {
-				$cmd->set($column, $cmd->createNamedParameter($value));
+				$type = $types[$entity->columnToProperty($column)] ?? null;
+				$cmd->set($column, $type !== null ? $cmd->createNamedParameter($value, $type) : $cmd->createNamedParameter($value));
 			}
 			// execute command
 			$cmd->executeStatement();
