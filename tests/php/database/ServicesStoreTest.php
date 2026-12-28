@@ -158,6 +158,53 @@ class ServicesStoreTest extends TestCase {
 		$this->assertSame('changed-secret', $this->store->fetch((int)$service->getId())->getBauthSecret());
 	}
 
+	public function testModifyStoresDebugDisabledAsBoolean(): void {
+		$service = $this->store->create($this->createServiceEntity($this->userId, 'alpha.example.test'));
+
+		$service->setDebug(true);
+		$this->store->modify($this->userId, $service);
+		$this->assertTrue((bool)$this->fetchRow((int)$service->getId())['debug']);
+
+		$service->setDebug(false);
+		$this->store->modify($this->userId, $service);
+		$this->assertStoredFalse($this->fetchRow((int)$service->getId())['debug'], 'debug');
+		$this->assertFalse((bool)$this->store->fetch((int)$service->getId())->getDebug());
+	}
+
+	public function testCreateAndModifyStoreFalseBooleans(): void {
+		$service = $this->createServiceEntity($this->userId, 'alpha.example.test');
+		$service->setLocationSecurity(false);
+		$service->setEnabled(false);
+		$service->setConnected(false);
+		$service = $this->store->create($service);
+
+		$row = $this->fetchRow((int)$service->getId());
+		foreach (['location_security', 'enabled', 'connected'] as $column) {
+			$this->assertStoredFalse($row[$column], $column);
+		}
+
+		$service->setLocationSecurity(true);
+		$service->setEnabled(true);
+		$service->setConnected(true);
+		$this->store->modify($this->userId, $service);
+		$service->setLocationSecurity(false);
+		$service->setEnabled(false);
+		$service->setConnected(false);
+		$this->store->modify($this->userId, $service);
+
+		$row = $this->fetchRow((int)$service->getId());
+		foreach (['location_security', 'enabled', 'connected'] as $column) {
+			$this->assertStoredFalse($row[$column], $column);
+		}
+	}
+
+	/**
+	 * false must be stored as a boolean value, not as the empty string that a string-bound parameter produces
+	 */
+	private function assertStoredFalse(mixed $value, string $column): void {
+		$this->assertContains($value, [false, 0, '0', 'f'], $column . ' should be stored as false, got ' . var_export($value, true));
+	}
+
 	private function fetchRow(int $id): array {
 		$qb = $this->db->getQueryBuilder();
 		$result = $qb->select('*')

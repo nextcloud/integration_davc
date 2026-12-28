@@ -11,6 +11,7 @@ namespace OCA\DAVC\Store\Local;
 
 use JsonSerializable;
 use OCP\AppFramework\Db\Entity;
+use OCP\DB\Types;
 
 /**
  * @method getId(): int
@@ -106,6 +107,13 @@ class ServiceEntity extends Entity implements JsonSerializable {
 	protected ?string $subscriptionCode = null;
 	protected ?string $contactsMode = null;
 	protected ?string $eventsMode = null;
+
+	public function __construct() {
+		$this->addType('locationSecurity', Types::BOOLEAN);
+		$this->addType('enabled', Types::BOOLEAN);
+		$this->addType('connected', Types::BOOLEAN);
+		$this->addType('debug', Types::BOOLEAN);
+	}
 
 	#[\Override]
 	public function jsonSerialize(): array {
