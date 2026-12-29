@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace OCA\DAVC\Tests\Unit\Providers\DAV\Calendar\Hybrid;
 
+use DateTimeImmutable;
 use OCA\DAVC\Models\Calendars\Collection;
 use OCA\DAVC\Models\Calendars\Entity;
 use OCA\DAVC\Providers\DAV\Calendar\Hybrid\EventCollection;
@@ -17,6 +18,7 @@ use OCA\DAVC\Service\Local\LocalEventsService;
 use OCA\DAVC\Service\Remote\RemoteClient;
 use OCA\DAVC\Service\Remote\RemoteEventsService;
 use OCA\DAVC\Service\Remote\RemoteFactory;
+use OCA\DAVC\Store\Common\Range\RangeDate;
 use OCA\DAVC\Store\Local\Filters\EventFilter;
 use OCA\DAVC\Store\Local\ServiceEntity;
 use OCA\DAVC\Store\Local\ServicesStore;
@@ -261,5 +263,101 @@ class EventCollectionTest extends TestCase {
 			->willReturn($entity);
 
 		$this->assertSame('signature', $this->sut->modifyFile($entity, $this->memoryStream('BEGIN:VCALENDAR')));
+	}
+
+	public function testCalendarQueryReturnsEmptyForNonVeventComponentFilter(): void {
+		$this->localService->expects($this->never())
+			->method('entityList');
+
+		$result = $this->sut->calendarQuery([
+			'comp-filters' => [
+				[
+					'name' => 'VTODO',
+					'is-not-defined' => false,
+					'comp-filters' => [],
+					'prop-filters' => [],
+					'time-range' => false,
+				],
+			],
+		]);
+
+		$this->assertSame([], $result);
+	}
+
+	public function testCalendarQueryReturnsEmptyForNegatedVeventFilter(): void {
+		$this->localService->expects($this->never())
+			->method('entityList');
+
+		$result = $this->sut->calendarQuery([
+			'comp-filters' => [
+				[
+					'name' => 'VEVENT',
+					'is-not-defined' => true,
+					'comp-filters' => [],
+					'prop-filters' => [],
+					'time-range' => false,
+				],
+			],
+		]);
+
+		$this->assertSame([], $result);
+	}
+
+	public function testCalendarQueryReturnsUuidsForVeventWithTimeRange(): void {
+		$start = new DateTimeImmutable('2026-12-01T00:00:00Z');
+		$end = new DateTimeImmutable('2027-01-01T00:00:00Z');
+
+		$entity = new Entity();
+		$entity->uuid = 'event-uuid-1';
+
+		$this->localService->expects($this->once())
+			->method('entityList')
+			->with(
+				$this->isInstanceOf(EventFilter::class),
+				null,
+				$this->callback(function (?RangeDate $range) use ($start, $end): bool {
+					return $range !== null
+						&& $range->getStart() == $start
+						&& $range->getEnd() == $end;
+				}),
+				['uuid'],
+			)
+			->willReturn([$entity]);
+
+		$result = $this->sut->calendarQuery([
+			'comp-filters' => [
+				[
+					'name' => 'VEVENT',
+					'is-not-defined' => false,
+					'time-range' => [
+						'start' => $start,
+						'end' => $end,
+					],
+				],
+			],
+		]);
+
+		$this->assertSame(['event-uuid-1'], $result);
+	}
+
+	public function testCalendarQueryReturnsUuidsWhenNoCompFilters(): void {
+		$entity = new Entity();
+		$entity->uuid = 'event-uuid-2';
+
+		$this->localService->expects($this->once())
+			->method('entityList')
+			->with(
+				$this->isInstanceOf(EventFilter::class),
+				null,
+				null,
+				['uuid'],
+			)
+			->willReturn([$entity]);
+
+		$result = $this->sut->calendarQuery([
+			'comp-filters' => [],
+		]);
+
+		$this->assertSame(['event-uuid-2'], $result);
 	}
 }

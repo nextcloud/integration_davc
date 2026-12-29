@@ -275,9 +275,24 @@ class EventCollection extends ExternalCalendar implements ICalendar, IProperties
 		// define default filter
 		$listFilter->condition('cid', $this->collection->localId);
 		// translate other filters
-		if (is_array($filters) && is_array($filters['comp-filters'])) {
+		if (isset($filters['comp-filters']) && is_array($filters['comp-filters'])) {
 			foreach ($filters['comp-filters'] as $filter) {
-				if (is_array($filter['time-range']) && isset($filter['time-range']['start']) && isset($filter['time-range']['end'])) {
+				if (!is_array($filter)) {
+					continue;
+				}
+				$name = isset($filter['name']) && is_string($filter['name']) ? strtoupper($filter['name']) : null;
+				$isNotDefined = !empty($filter['is-not-defined']);
+				if ($name !== null) {
+					// This collection only holds VEVENT items; skip queries for other components
+					// or negated VEVENT queries before hitting the store.
+					if ($name === 'VEVENT' && $isNotDefined) {
+						return [];
+					}
+					if ($name !== 'VEVENT' && !$isNotDefined) {
+						return [];
+					}
+				}
+				if (isset($filter['time-range']) && is_array($filter['time-range']) && isset($filter['time-range']['start']) && isset($filter['time-range']['end'])) {
 					if ($filter['time-range']['start'] instanceof DateTimeInterface && $filter['time-range']['end'] instanceof DateTimeInterface) {
 						$listRange = new RangeDate($filter['time-range']['start'], $filter['time-range']['end']);
 					}
