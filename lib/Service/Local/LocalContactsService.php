@@ -17,6 +17,7 @@ use OCA\DAVC\Store\Local\ContactEntity;
 use OCA\DAVC\Store\Local\ContactStore;
 use OCA\DAVC\Store\Local\Filters\CollectionFilter;
 use OCA\DAVC\Store\Local\Filters\ContactFilter;
+use OCA\DAVC\Utile\Sanitizer;
 use Sabre\VObject\Reader;
 
 class LocalContactsService {
@@ -332,7 +333,7 @@ class LocalContactsService {
 		// extract additional values from object
 		/** @var \Sabre\VObject\VCard $vo */
 		$vo = Reader::read($so->data);
-		$to->setUuid($vo->UID->getValue());
+		$to->setUuid(Sanitizer::objectName($vo->UID->getValue()));
 
 		// override / assign additional values
 		foreach ($additional as $key => $value) {

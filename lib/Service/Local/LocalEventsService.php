@@ -20,6 +20,7 @@ use OCA\DAVC\Store\Local\EventStore;
 use OCA\DAVC\Store\Local\Filters\CollectionFilter;
 use OCA\DAVC\Store\Local\Filters\EventFilter;
 use OCA\DAVC\Utile\Event;
+use OCA\DAVC\Utile\Sanitizer;
 use Sabre\VObject\Reader;
 
 class LocalEventsService {
@@ -358,7 +359,7 @@ class LocalEventsService {
 				}
 			}
 
-			$to->setUuid($vc->UID->getValue());
+			$to->setUuid(Sanitizer::objectName($vc->UID->getValue()));
 			// Extract the start and end of the series
 			[$startson, $endson] = Event::calculate($vo);
 			$to->setStartson($startson);
