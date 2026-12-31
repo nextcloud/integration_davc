@@ -56,7 +56,7 @@ OC.L10N.register(
     "Account ID" : "Konto-ID",
     "Authentication ID for your account" : "Autentiserings-ID för kontot",
     "Account secret" : "Kontots autentiseringshemlighet",
-    "Authentication secret for your account" : "Autentiseringshemlighet för ditt konto",
+    "Authentication secret for your account" : "Kontots autentiseringshemlighet",
     "Account token" : "Kontotoken",
     "Authentication type" : "Autentiseringstyp",
     "Basic" : "Grundläggande autentisering",
@@ -95,8 +95,8 @@ OC.L10N.register(
     "Every 6 hours" : "Var 6:e timme",
     "Every 12 hours" : "Var 12:e timme",
     "Once a day" : "En gång om dagen",
-    "DAV admin configuration saved" : "DAV-administratörens inställningar har sparats",
-    "Failed to save DAV admin configuration" : "Det gick inte att spara DAV-administratörens inställningar",
+    "DAV admin configuration saved" : "DAV-administrationsinställningarna har sparats",
+    "Failed to save DAV admin configuration" : "Det gick inte att spara DAV-administrationsinställningarna",
     "Select the system settings for DAV Integration" : "Välj systeminställningar för DAV-integrationen",
     "Synchronization interval" : "Synkroniseringsintervall",
     "Require certificate verification for all connections" : "Kräv certifikatverifiering för alla anslutningar",
@@ -118,9 +118,9 @@ OC.L10N.register(
     "Failed to load remote collections" : "Det gick inte att läsa in fjärrsamlingarna",
     "_Found {count} local contact collection_::_Found {count} local contact collections_" : ["Hittade {count} lokal kontaktsamling","Hittade {count} lokala kontaktsamlingar"],
     "_Found {count} local event collection_::_Found {count} local event collections_" : ["Hittade {count} lokal händelsesamling","Hittade {count} lokala händelsesamlingar"],
-    "Saved correlations" : "Kopplingarna har sparats",
+    "Saved correlations" : "Sparade kopplingar",
     "Failed to save correlations" : "Det gick inte att spara kopplingarna",
     "Services" : "Tjänster",
-    "Connected as {0} to {1}" : "Ansluten som {0} till {1}"
+    "Connected as {0} to {1}" : "Ansluten till {1} som {0}"
 },
 "nplurals=2; plural=(n != 1);");
